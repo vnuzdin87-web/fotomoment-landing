@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ФотоМомент — фотопечать в Казани. Учебный проект</title>
+  <meta name="description" content="ФотоМомент — учебный проект сервиса фотопечати в Казани: форматы 10 × 15, 13 × 18, 15 × 21 и 20 × 30 см, глянцевая и матовая бумага, печать от 20 ₽, скидка 10% от 50 фотографий и три пункта самовывоза.">
+  <meta name="theme-color" content="#FAF7F1">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="ФотоМомент — ваши лучшие моменты на настоящих фотографиях">
+  <meta property="og:description" content="Учебный проект сервиса фотопечати в Казани: печать от 20 ₽, глянцевая и матовая бумага, скидка 10% от 50 фотографий, самовывоз из трёх пунктов.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%234B6E62'/%3E%3Crect x='14' y='19' width='36' height='28' rx='7' fill='none' stroke='%23FAF7F1' stroke-width='4'/%3E%3Ccircle cx='25' cy='29' r='4' fill='%23F2C6AE'/%3E%3Cpath d='M17 43l10-10 7 6.5 5-4L53 45' fill='none' stroke='%23FAF7F1' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <link rel="preload" href="assets/fonts/lora-600-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-400-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Официальный скрипт Яндекс Форм: автоматически подстраивает высоту iframe -->
+  <script src="https://forms.yandex.ru/_static/embed.js" defer></script>
+</head>
+<body>
+
+<!-- SVG-спрайт иконок -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.7 7-11.4A7 7 0 0 0 5 9.6C5 15.3 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.5 4-2 1.4a12.4 12.4 0 0 0 6.4 6.4l1.4-2 4 1.5v2.6a2.1 2.1 0 0 1-2.3 2.1C10.6 18.8 5.2 13.4 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 5.5 8-5.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 2.9 7.8 7 9.5 4.1-1.7 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.3 10"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.3h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+    <symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 8.5h8M8 12.5h8M8 16.5h4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15l1.5-2Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l1 12.5h-15L5.5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m18.5 15.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 9 4.7-9 4.7-9-4.7 9-4.7Z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v5h5"/><path d="M5.6 16a8 8 0 1 0 .9-9L4 10"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<!-- ============ 1. ШАПКА ============ -->
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="logo" href="#top" aria-label="ФотоМомент — к началу страницы">
+      <span class="logo__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40" focusable="false">
+          <rect width="40" height="40" rx="13" fill="currentColor"/>
+          <rect x="9" y="12" width="22" height="17" rx="4.5" fill="none" stroke="#FAF7F1" stroke-width="2"/>
+          <circle cx="16" cy="18.3" r="2.3" fill="#F2C6AE"/>
+          <path d="m11.5 26.6 5.6-5.4 4.2 3.7 2.9-2.4 4.3 4.1" fill="none" stroke="#FAF7F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="logo__text">
+        <span class="logo__name">Фото<span class="logo__accent">Момент</span></span>
+        <span class="logo__tagline">фотопечать · Казань</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="primary-nav" aria-label="Основная навигация">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#formats">Форматы</a></li>
+        <li><a class="nav__link" href="#paper">Бумага</a></li>
+        <li><a class="nav__link" href="#calc">Калькулятор</a></li>
+        <li><a class="nav__link" href="#how">Как заказать</a></li>
+        <li><a class="nav__link" href="#pickup">Пункты выдачи</a></li>
+        <li><a class="nav__link" href="#faq">Вопросы</a></li>
+      </ul>
+      <div class="nav__extra">
+        <a class="nav__phone" href="tel:+78430000000">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+          <span>+7&nbsp;(843)&nbsp;000-00-00<small>учебный номер</small></span>
+        </a>
+        <a class="btn btn--primary" href="#calc">Заказать печать</a>
+      </div>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="header-phone" href="tel:+78430000000" aria-label="Позвонить по учебному номеру: +7 843 000-00-00">
+        <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+        <span>+7&nbsp;(843)&nbsp;000-00-00</span>
+      </a>
+      <a class="btn btn--primary btn--sm header-cta" href="#calc">Заказать печать</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Открыть меню">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ 2. ГЛАВНЫЙ ЭКРАН ============ -->
+  <section class="hero" id="top" tabindex="-1" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <p class="hero__eyebrow"><span class="hero__eyebrow-dot" aria-hidden="true"></span>Фотопечать в Казани · учебный проект</p>
+        <h1 class="hero__title" id="hero-title">Ваши лучшие моменты — <em>на настоящих фотографиях</em></h1>
+        <p class="hero__lead">Семейные кадры, путешествия и портреты — на глянцевой или матовой бумаге. Соберите заказ онлайн, а мы напечатаем фотографии и подготовим их к самовывозу в удобном пункте выдачи.</p>
+
+        <div class="hero__price" role="group" aria-label="Стоимость печати">
+          <span class="hero__price-label">Печать от</span>
+          <span class="hero__price-value">20&nbsp;₽</span>
+          <span class="hero__price-note">за фотографию 10&nbsp;×&nbsp;15&nbsp;см<br>на глянцевой бумаге</span>
+        </div>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#calc">Рассчитать стоимость<svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+          <a class="btn btn--ghost btn--lg" href="#formats">Форматы и цены</a>
+        </div>
+
+        <ul class="hero__facts" aria-label="Коротко об условиях">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Стандарт — до 24 часов</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg>Срочно — до 2 часов</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-percent"></use></svg>Скидка 10% — от 50 фото</li>
+        </ul>
+      </div>
+
+      <div class="hero__media">
+        <figure class="hero__photo">
+          <img src="assets/images/hero-family-1400.jpg"
+               srcset="assets/images/hero-family-800.jpg 800w, assets/images/hero-family-1400.jpg 1400w"
+               sizes="(min-width: 1120px) 590px, (min-width: 740px) 680px, 92vw"
+               width="1400" height="934" fetchpriority="high" decoding="async"
+               alt="Бабушка, дедушка и двое внуков рассматривают семейный фотоальбом на диване">
+        </figure>
+        <p class="hero__tag">
+          <span class="hero__tag-swatches" aria-hidden="true"><span class="swatch swatch--gloss"></span><span class="swatch swatch--matte"></span></span>
+          Глянцевая и матовая бумага
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. ПРЕИМУЩЕСТВА ============ -->
+  <section class="section advantages" id="advantages" aria-labelledby="advantages-title">
+    <div class="container">
+      <div class="section-head section-head--center" data-reveal>
+        <p class="eyebrow">Почему «ФотоМомент»</p>
+        <h2 id="advantages-title">Печать без лишних забот</h2>
+        <p>Пять причин выбрать нас для семейных кадров, путешествий и подарков близким.</p>
+      </div>
+
+      <ul class="advantages__grid">
+        <li class="advantage" data-reveal>
+          <span class="advantage__icon advantage__icon--sage" aria-hidden="true"><svg class="icon"><use href="#i-clock"></use></svg></span>
+          <h3>Заказы 24/7</h3>
+          <p>Оформляйте заказ на сайте в любое время дня и ночи — принимаем заказы круглосуточно.</p>
+        </li>
+        <li class="advantage" data-reveal>
+          <span class="advantage__icon advantage__icon--terracotta" aria-hidden="true"><svg class="icon"><use href="#i-tag"></use></svg></span>
+          <h3>Прозрачные цены</h3>
+          <p>Стоимость известна заранее: формат, бумага и количество — без скрытых доплат.</p>
+        </li>
+        <li class="advantage" data-reveal>
+          <span class="advantage__icon advantage__icon--sand" aria-hidden="true"><svg class="icon"><use href="#i-bolt"></use></svg></span>
+          <h3>Срочная печать</h3>
+          <p>Нужно быстрее? Напечатаем до 2&nbsp;часов в рабочее время — наценка 30% к базовой стоимости.</p>
+        </li>
+        <li class="advantage" data-reveal>
+          <span class="advantage__icon advantage__icon--terracotta" aria-hidden="true"><svg class="icon"><use href="#i-percent"></use></svg></span>
+          <h3>Скидка 10%</h3>
+          <p>От 50&nbsp;фотографий включительно — скидка на весь заказ. Действует и при срочной печати.</p>
+        </li>
+        <li class="advantage" data-reveal>
+          <span class="advantage__icon advantage__icon--sage" aria-hidden="true"><svg class="icon"><use href="#i-pin"></use></svg></span>
+          <h3>Три пункта выдачи</h3>
+          <p>Забирайте готовые фотографии бесплатно в удобном торговом центре Казани.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 4. ФОРМАТЫ ============ -->
+  <section class="section formats" id="formats" aria-labelledby="formats-title">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow">Форматы и цены</p>
+          <h2 id="formats-title">Четыре формата — от альбома до интерьера</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>В одном заказе можно сочетать разные форматы и бумагу. Скидка 10% считается от 50&nbsp;фотографий по общему количеству позиций.</p>
+          <a class="link-arrow" href="#calc">Посмотреть все тарифы<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        </div>
+      </div>
+
+      <div class="formats__grid">
+        <article class="format-card" data-reveal>
+          <div class="format-card__visual format-card__visual--album">
+            <figure class="print print--album">
+              <img src="assets/images/format-album.jpg" width="720" height="480" loading="lazy" decoding="async"
+                   alt="Руки рассматривают несколько напечатанных фотографий на белой постели">
+            </figure>
+          </div>
+          <div class="format-card__body">
+            <p class="format-card__use">Альбом</p>
+            <div class="format-card__head">
+              <h3 class="format-card__size">10&nbsp;×&nbsp;15 <small>см</small></h3>
+              <p class="format-card__price"><span>от</span> 20&nbsp;₽</p>
+            </div>
+            <p class="format-card__desc">Тёплые небольшие кадры для семейного альбома, открыток и подарков близким.</p>
+            <dl class="format-card__rates">
+              <div><dt><span class="dot dot--gloss" aria-hidden="true"></span>Глянцевая</dt><dd>20&nbsp;₽/шт.</dd></div>
+              <div><dt><span class="dot dot--matte" aria-hidden="true"></span>Матовая</dt><dd>25&nbsp;₽/шт.</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="format-card" data-reveal>
+          <div class="format-card__visual format-card__visual--frame">
+            <figure class="print print--frame">
+              <img src="assets/images/format-frame.jpg" width="720" height="997" loading="lazy" decoding="async"
+                   alt="Бабушка, дедушка и внучка улыбаются, рассматривая семейный фотоальбом">
+            </figure>
+          </div>
+          <div class="format-card__body">
+            <p class="format-card__use">Рамка</p>
+            <div class="format-card__head">
+              <h3 class="format-card__size">13&nbsp;×&nbsp;18 <small>см</small></h3>
+              <p class="format-card__price"><span>от</span> 35&nbsp;₽</p>
+            </div>
+            <p class="format-card__desc">Классический размер для настольной рамки и небольших подарков.</p>
+            <dl class="format-card__rates">
+              <div><dt><span class="dot dot--gloss" aria-hidden="true"></span>Глянцевая</dt><dd>35&nbsp;₽/шт.</dd></div>
+              <div><dt><span class="dot dot--matte" aria-hidden="true"></span>Матовая</dt><dd>40&nbsp;₽/шт.</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="format-card" data-reveal>
+          <div class="format-card__visual format-card__visual--portrait">
+            <figure class="print print--portrait">
+              <img src="assets/images/format-portrait.jpg" width="640" height="896" loading="lazy" decoding="async"
+                   alt="Рука держит два мгновенных снимка с цветами и листвой на фоне мягкого света">
+            </figure>
+          </div>
+          <div class="format-card__body">
+            <p class="format-card__use">Портрет</p>
+            <div class="format-card__head">
+              <h3 class="format-card__size">15&nbsp;×&nbsp;21 <small>см</small></h3>
+              <p class="format-card__price"><span>от</span> 50&nbsp;₽</p>
+            </div>
+            <p class="format-card__desc">Портреты и любимые кадры, которые хочется поставить на видное место.</p>
+            <dl class="format-card__rates">
+              <div><dt><span class="dot dot--gloss" aria-hidden="true"></span>Глянцевая</dt><dd>50&nbsp;₽/шт.</dd></div>
+              <div><dt><span class="dot dot--matte" aria-hidden="true"></span>Матовая</dt><dd>60&nbsp;₽/шт.</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="format-card" data-reveal>
+          <div class="format-card__visual format-card__visual--interior">
+            <figure class="print print--interior">
+              <img src="assets/images/format-interior.jpg" width="880" height="587" loading="lazy" decoding="async"
+                   alt="Девушка раскладывает напечатанные фотографии на деревянном столе">
+            </figure>
+          </div>
+          <div class="format-card__body">
+            <p class="format-card__use">Интерьер</p>
+            <div class="format-card__head">
+              <h3 class="format-card__size">20&nbsp;×&nbsp;30 <small>см</small></h3>
+              <p class="format-card__price"><span>от</span> 100&nbsp;₽</p>
+            </div>
+            <p class="format-card__desc">Крупные снимки для стены, галереи или большого подарка.</p>
+            <dl class="format-card__rates">
+              <div><dt><span class="dot dot--gloss" aria-hidden="true"></span>Глянцевая</dt><dd>100&nbsp;₽/шт.</dd></div>
+              <div><dt><span class="dot dot--matte" aria-hidden="true"></span>Матовая</dt><dd>120&nbsp;₽/шт.</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+
+      <p class="formats__note">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span>Отпечатки на карточках показаны в одном масштабе. Цены указаны за одну фотографию. Срочная печать — до 2&nbsp;часов в рабочее время, наценка 30%. Самовывоз бесплатный.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 5. ФОТОБУМАГА ============ -->
+  <section class="section paper" id="paper" aria-labelledby="paper-title">
+    <div class="container">
+      <div class="section-head section-head--center paper__head" data-reveal>
+        <p class="eyebrow">Фотобумага</p>
+        <h2 id="paper-title">Глянцевая или матовая?</h2>
+        <p>Одна и та же фотография на разной бумаге выглядит по-своему. Сравните — и выберите характер, который больше подходит вашему кадру.</p>
+      </div>
+
+      <div class="paper__grid">
+        <article class="paper-card paper-card--gloss" data-reveal>
+          <figure class="paper-card__figure">
+            <div class="paper-sample paper-sample--gloss">
+              <img src="assets/images/paper-sunlight-1100.jpg"
+                   srcset="assets/images/paper-sunlight-700.jpg 700w, assets/images/paper-sunlight-1100.jpg 1100w"
+                   sizes="(min-width: 940px) 520px, (min-width: 620px) 88vw, 88vw"
+                   width="1100" height="825" loading="lazy" decoding="async"
+                   alt="Фотография на глянцевой бумаге: тёплый солнечный свет, насыщенные цвета и выраженный блик на поверхности">
+            </div>
+            <figcaption>Так глянец выглядит при солнечном свете</figcaption>
+          </figure>
+          <div class="paper-card__body">
+            <div class="paper-card__head">
+              <span class="paper-card__icon paper-card__icon--gloss" aria-hidden="true"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+              <h3>Глянцевая</h3>
+            </div>
+            <p class="paper-card__tagline">Насыщенные цвета и блеск</p>
+            <p class="paper-card__desc">Снимки выглядят ярче и контрастнее: сочные оттенки и солнечные блики раскрываются в полную силу. Хороший выбор для отпускных и праздничных кадров.</p>
+            <ul class="paper-card__facts">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Насыщенные цвета</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Выраженный блеск поверхности</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="paper-card paper-card--matte" data-reveal>
+          <figure class="paper-card__figure">
+            <div class="paper-sample paper-sample--matte">
+              <img src="assets/images/paper-sunlight-1100.jpg"
+                   srcset="assets/images/paper-sunlight-700.jpg 700w, assets/images/paper-sunlight-1100.jpg 1100w"
+                   sizes="(min-width: 940px) 520px, (min-width: 620px) 88vw, 88vw"
+                   width="1100" height="825" loading="lazy" decoding="async"
+                   alt="Та же фотография на матовой бумаге: мягкие, спокойные оттенки и поверхность без выраженных бликов">
+            </div>
+            <figcaption>Та же фотография на матовой бумаге</figcaption>
+          </figure>
+          <div class="paper-card__body">
+            <div class="paper-card__head">
+              <span class="paper-card__icon paper-card__icon--matte" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+              <h3>Матовая</h3>
+            </div>
+            <p class="paper-card__tagline">Поверхность без выраженных бликов</p>
+            <p class="paper-card__desc">Спокойные, ровные оттенки и мягкая поверхность, которая не бликует. Приятно рассматривать под любым углом — например, в большом семейном альбоме.</p>
+            <ul class="paper-card__facts">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Без выраженных бликов</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Спокойные, ровные оттенки</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <p class="paper__note" data-reveal>
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span>Сравнение глянцевой и матовой бумаги выше — условная визуализация. Блеск, контраст и оттенки зависят от освещения, печати и угла обзора.</span>
+      </p>
+
+      <div class="paper__footer" data-reveal>
+        <p><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>Бумагу выбирают для каждой позиции отдельно — в одном заказе можно совместить глянец и матовую.</p>
+        <a class="link-arrow" href="#calc">Сравнить цены на бумагу<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. КАЛЬКУЛЯТОР ============ -->
+  <section class="section calc" id="calc" aria-labelledby="calc-title">
+    <div class="container">
+      <div class="section-head section-head--center calc__head" data-reveal>
+        <p class="eyebrow">Калькулятор стоимости</p>
+        <h2 id="calc-title">Калькулятор фотопечати</h2>
+        <p>Добавьте позиции с нужными форматами и бумагой — стоимость пересчитается сразу. Срочная печать — до 2&nbsp;часов в рабочее время с наценкой 30%, скидка 10% — от 50&nbsp;фотографий.</p>
+      </div>
+
+      <div class="calc-card" data-reveal data-calc>
+        <noscript>
+          <p class="calc-noscript">Онлайн-расчёт работает при включённом JavaScript. Тарифы на печать и условия срочности и скидки приведены ниже.</p>
+        </noscript>
+
+        <div class="calc-grid">
+          <form class="calc-panel calc-builder" id="calc-form" novalidate aria-labelledby="calc-builder-title">
+            <div class="calc-panel__head">
+              <h3 class="calc-panel__title" id="calc-builder-title">Состав заказа</h3>
+              <button class="calc-reset" type="button" data-calc-reset>
+                <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>Сбросить
+              </button>
+            </div>
+
+            <ol class="calc-items" data-calc-items></ol>
+
+            <button class="calc-add" type="button" data-calc-add>
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Добавить позицию
+            </button>
+
+            <fieldset class="calc-urgency">
+              <legend class="calc-legend">Срочность печати</legend>
+              <div class="calc-urgency__options">
+                <label class="calc-choice">
+                  <input type="radio" name="calc-urgency" value="standard" checked data-calc-urgency>
+                  <span class="calc-choice__body">
+                    <span class="calc-choice__title">Стандартная</span>
+                    <span class="calc-choice__desc">до 24 часов, без наценки</span>
+                  </span>
+                </label>
+                <label class="calc-choice">
+                  <input type="radio" name="calc-urgency" value="urgent" data-calc-urgency>
+                  <span class="calc-choice__body">
+                    <span class="calc-choice__title">Срочная</span>
+                    <span class="calc-choice__desc">до 2 часов в рабочее время, наценка 30%</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Скрытые поля расчёта: дублируют данные для Яндекс Формы -->
+            <div class="calc-transfer" hidden>
+              <input type="hidden" name="calc_total" value="20.00" data-calc-field="calc_total">
+              <input type="hidden" name="calc_quantity" value="1" data-calc-field="calc_quantity">
+              <input type="hidden" name="calc_base" value="20.00" data-calc-field="calc_base">
+              <input type="hidden" name="calc_markup" value="0.00" data-calc-field="calc_markup">
+              <input type="hidden" name="calc_discount" value="0.00" data-calc-field="calc_discount">
+              <input type="hidden" name="calc_urgency" value="Стандартная" data-calc-field="calc_urgency">
+              <input type="hidden" name="calc_composition" value="1) 10 × 15 см, глянцевая — 1 шт. × 20,00 ₽ = 20,00 ₽" data-calc-field="calc_composition">
+              <input type="hidden" name="calc_items_json" value="" data-calc-field="calc_items_json">
+              <input type="hidden" name="calc_valid" value="true" data-calc-field="calc_valid">
+            </div>
+          </form>
+
+          <section class="calc-panel calc-result" aria-labelledby="calc-result-title">
+            <div class="calc-panel__head">
+              <h3 class="calc-panel__title" id="calc-result-title">Итог заказа</h3>
+              <span class="calc-result__badge" data-calc-mode>Стандарт</span>
+            </div>
+
+            <dl class="calc-result__list">
+              <div><dt>Фотографий</dt><dd data-calc-quantity>1&nbsp;шт.</dd></div>
+              <div><dt>Базовая стоимость</dt><dd data-calc-base>20,00&nbsp;₽</dd></div>
+              <div><dt>Наценка за срочность <span class="calc-result__rate">30%</span></dt><dd data-calc-markup>0,00&nbsp;₽</dd></div>
+              <div><dt>Скидка <span class="calc-result__rate">10%</span></dt><dd data-calc-discount>0,00&nbsp;₽</dd></div>
+            </dl>
+
+            <p class="calc-result__hint" data-calc-hint>До скидки 10% осталось добавить 49&nbsp;фото.</p>
+            <p class="calc-result__warning" data-calc-warning role="status" hidden></p>
+
+            <p class="calc-result__total">
+              <span>Итого к оплате</span>
+              <strong data-calc-total aria-live="polite" aria-atomic="true">20,00&nbsp;₽</strong>
+            </p>
+
+            <a class="btn btn--primary btn--lg calc-result__cta" href="#order" data-calc-checkout>
+              Перейти к оформлению<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <p class="calc-result__sync" data-calc-sync role="status" hidden></p>
+          </section>
+        </div>
+
+        <div class="calc-panel calc-rates">
+          <div class="calc-rates__head">
+            <h3>Тарифы на печать</h3>
+            <p>Цена за одну фотографию, ₽</p>
+          </div>
+          <div class="price-table-wrap">
+            <table class="price-table">
+              <caption class="visually-hidden">Цены фотопечати за одну фотографию на глянцевой и матовой бумаге</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Формат</th>
+                  <th scope="col">Глянцевая</th>
+                  <th scope="col">Матовая</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">10&nbsp;×&nbsp;15&nbsp;см <small>альбом</small></th>
+                  <td>20</td>
+                  <td>25</td>
+                </tr>
+                <tr>
+                  <th scope="row">13&nbsp;×&nbsp;18&nbsp;см <small>рамка</small></th>
+                  <td>35</td>
+                  <td>40</td>
+                </tr>
+                <tr>
+                  <th scope="row">15&nbsp;×&nbsp;21&nbsp;см <small>портрет</small></th>
+                  <td>50</td>
+                  <td>60</td>
+                </tr>
+                <tr>
+                  <th scope="row">20&nbsp;×&nbsp;30&nbsp;см <small>интерьер</small></th>
+                  <td>100</td>
+                  <td>120</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="calc-rates__notes">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg><span>Срочная печать: до 2&nbsp;часов в рабочее время, наценка 30%.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-percent"></use></svg><span>Скидка 10% на весь заказ — от 50&nbsp;фотографий включительно.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>Самовывоз из трёх пунктов выдачи — бесплатно.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <template id="calc-item-template">
+        <li class="calc-item" data-calc-item>
+          <div class="calc-item__head">
+            <span class="calc-item__name" data-calc-item-name>Позиция 1</span>
+            <button class="calc-item__remove" type="button" data-calc-remove aria-label="Удалить позицию 1">
+              <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+            </button>
+          </div>
+          <div class="calc-item__fields">
+            <label class="calc-field">
+              <span class="calc-field__label">Формат</span>
+              <span class="calc-select">
+                <select data-calc-format>
+                  <option value="10x15">10 × 15 см</option>
+                  <option value="13x18">13 × 18 см</option>
+                  <option value="15x21">15 × 21 см</option>
+                  <option value="20x30">20 × 30 см</option>
+                </select>
+                <svg class="icon calc-select__chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+              </span>
+            </label>
+            <label class="calc-field">
+              <span class="calc-field__label">Бумага</span>
+              <span class="calc-select">
+                <select data-calc-paper>
+                  <option value="gloss">Глянцевая</option>
+                  <option value="matte">Матовая</option>
+                </select>
+                <svg class="icon calc-select__chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+              </span>
+            </label>
+            <label class="calc-field calc-field--qty">
+              <span class="calc-field__label">Количество, шт.</span>
+              <input class="calc-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="1" data-calc-qty>
+            </label>
+          </div>
+          <p class="calc-item__sum" data-calc-item-sum>20,00&nbsp;₽/шт. × 1 шт. = 20,00&nbsp;₽</p>
+          <p class="calc-item__error" data-calc-error role="alert" hidden></p>
+        </li>
+      </template>
+    </div>
+  </section>
+
+  <!-- ============ 7. ФОРМА ЗАКАЗА (ЯНДЕКС ФОРМА) ============ -->
+  <section class="section order" id="order" aria-labelledby="order-title">
+    <div class="container">
+      <div class="section-head section-head--center order__head" data-reveal>
+        <p class="eyebrow">Форма заказа</p>
+        <h2 id="order-title">Передайте фотографии и оформите заказ</h2>
+        <p>Сначала рассчитайте стоимость в калькуляторе, затем нажмите «Перейти к оформлению» — сумма и состав заказа автоматически подставятся в форму.</p>
+      </div>
+
+      <article class="order-form" aria-labelledby="order-form-title" data-reveal>
+        <div class="order-form__head">
+          <h3 id="order-form-title">Оформление заказа</h3>
+          <span class="order-form__badge">Яндекс Форма</span>
+        </div>
+        <p class="order-form__test-notice">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+          <span>Используйте только тестовые данные. Не отправляйте личные фотографии и реальные персональные данные.</span>
+        </p>
+        <p class="order-form__notice" data-order-notice role="status" hidden></p>
+        <noscript>
+          <p class="order-form__noscript">JavaScript отключён: сумма и состав заказа из калькулятора не подставятся автоматически — впишите их в форму вручную.</p>
+        </noscript>
+        <div class="order-form__frame">
+          <iframe
+            class="order-form__iframe"
+            id="order-form-frame"
+            data-order-iframe
+            src="https://forms.yandex.ru/u/6b2825086d2d735cfb6e294f/?iframe=1"
+            name="fotomoment-order-form"
+            title="Форма оформления заказа «ФотоМомент» на Яндекс Формах"
+            width="100%"
+            height="760"
+            loading="lazy"
+            allowfullscreen></iframe>
+        </div>
+        <p class="order-form__fallback">
+          <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+          <span>Форма не отображается? <a data-order-fallback href="https://forms.yandex.ru/u/6b2825086d2d735cfb6e294f/" target="_blank" rel="noopener noreferrer">Открыть форму в новой вкладке</a></span>
+        </p>
+        <p class="order-form__note">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+          <span>Все поля обязательны. Отправляя форму, вы соглашаетесь с <a href="privacy.html">политикой конфиденциальности</a>. Сумма и состав заказа передаются в форму только по кнопке «Перейти к оформлению».</span>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 8. КАК ЗАКАЗАТЬ ============ -->
+  <section class="section how" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow">Как заказать</p>
+          <h2 id="how-title">Пять шагов до готовых фотографий</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>Заказы принимаются круглосуточно. Оплата — только при получении заказа: наличными или банковской картой.</p>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <span class="step__num" aria-hidden="true">01</span>
+          <span class="step__icon" aria-hidden="true"><svg class="icon"><use href="#i-sliders"></use></svg></span>
+          <h3>Выберите параметры</h3>
+          <p>Определитесь с форматом, бумагой, количеством фотографий и срочностью печати.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step__num" aria-hidden="true">02</span>
+          <span class="step__icon" aria-hidden="true"><svg class="icon"><use href="#i-folder"></use></svg></span>
+          <h3>Подготовьте папку на Яндекс Диске</h3>
+          <p>Создайте папку, загрузите в неё фотографии для печати и скопируйте ссылку.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step__num" aria-hidden="true">03</span>
+          <span class="step__icon" aria-hidden="true"><svg class="icon"><use href="#i-form"></use></svg></span>
+          <h3>Заполните форму</h3>
+          <p>Укажите имя, телефон, пункт выдачи и вставьте ссылку на папку с фотографиями.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step__num" aria-hidden="true">04</span>
+          <span class="step__icon" aria-hidden="true"><svg class="icon"><use href="#i-bell"></use></svg></span>
+          <h3>Дождитесь подтверждения</h3>
+          <p>Менеджер свяжется с вами, подтвердит состав заказа и сообщит о готовности.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step__num" aria-hidden="true">05</span>
+          <span class="step__icon" aria-hidden="true"><svg class="icon"><use href="#i-bag"></use></svg></span>
+          <h3>Заберите заказ</h3>
+          <p>Оплатите наличными или картой при получении в выбранном пункте выдачи.</p>
+        </li>
+      </ol>
+
+      <div class="how__note" data-reveal>
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+        <p><strong>Оплата при получении.</strong> Онлайн-оплата на сайте не требуется, самовывоз бесплатный. Срочная печать — до 2&nbsp;часов в рабочее время.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. ПУНКТЫ ВЫДАЧИ ============ -->
+  <section class="section pickup" id="pickup" aria-labelledby="pickup-title">
+    <div class="container">
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <p class="eyebrow">Пункты выдачи</p>
+          <h2 id="pickup-title">Три пункта самовывоза в Казани</h2>
+        </div>
+        <div class="section-head__aside">
+          <p>Самовывоз бесплатный. Все пункты работают ежедневно, с 10:00 до 22:00.</p>
+        </div>
+      </div>
+
+      <div class="pickup__grid">
+        <ul class="pickup__list">
+          <li class="pickup-card" data-reveal>
+            <span class="pickup-card__pin" aria-hidden="true"><svg class="icon"><use href="#i-pin"></use></svg></span>
+            <div class="pickup-card__body">
+              <h3>ТРК «Кольцо»</h3>
+              <p class="pickup-card__addr">ул. Петербургская, 1</p>
+              <p class="pickup-card__hours"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Ежедневно, 10:00–22:00</p>
+            </div>
+            <a class="pickup-card__route" href="https://yandex.ru/maps/43/kazan/?text=%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%2C%20%D0%A2%D0%A0%D0%9A%20%D0%9A%D0%BE%D0%BB%D1%8C%D1%86%D0%BE%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D1%81%D0%BA%D0%B0%D1%8F%2C%201" target="_blank" rel="noopener noreferrer" aria-label="ТРК «Кольцо», ул. Петербургская, 1 — открыть на Яндекс Картах в новой вкладке">Открыть на Яндекс Картах<svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          </li>
+          <li class="pickup-card" data-reveal>
+            <span class="pickup-card__pin" aria-hidden="true"><svg class="icon"><use href="#i-pin"></use></svg></span>
+            <div class="pickup-card__body">
+              <h3>ТРК «Тандем»</h3>
+              <p class="pickup-card__addr">просп. Ибрагимова, 56</p>
+              <p class="pickup-card__hours"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Ежедневно, 10:00–22:00</p>
+            </div>
+            <a class="pickup-card__route" href="https://yandex.ru/maps/43/kazan/?text=%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%2C%20%D0%A2%D0%A0%D0%9A%20%D0%A2%D0%B0%D0%BD%D0%B4%D0%B5%D0%BC%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%98%D0%B1%D1%80%D0%B0%D0%B3%D0%B8%D0%BC%D0%BE%D0%B2%D0%B0%2C%2056" target="_blank" rel="noopener noreferrer" aria-label="ТРК «Тандем», проспект Ибрагимова, 56 — открыть на Яндекс Картах в новой вкладке">Открыть на Яндекс Картах<svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          </li>
+          <li class="pickup-card" data-reveal>
+            <span class="pickup-card__pin" aria-hidden="true"><svg class="icon"><use href="#i-pin"></use></svg></span>
+            <div class="pickup-card__body">
+              <h3>ТРЦ «МЕГА»</h3>
+              <p class="pickup-card__addr">просп. Победы, 141</p>
+              <p class="pickup-card__hours"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Ежедневно, 10:00–22:00</p>
+            </div>
+            <a class="pickup-card__route" href="https://yandex.ru/maps/43/kazan/?text=%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%2C%20%D0%A2%D0%A0%D0%A6%20%D0%9C%D0%95%D0%93%D0%90%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D1%8B%2C%20141" target="_blank" rel="noopener noreferrer" aria-label="ТРЦ «МЕГА», проспект Победы, 141 — открыть на Яндекс Картах в новой вкладке">Открыть на Яндекс Картах<svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          </li>
+        </ul>
+
+        <div class="pickup__map" data-reveal>
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?um=constructor%3Ad08c0032839e8b8365b63be25b8d510ba9c2fefe23a80c48833035f85a32d9b1&amp;source=constructor&amp;ll=49.17%2C55.82&amp;z=11"
+            width="100%"
+            height="550"
+            title="Интерактивная карта пунктов выдачи «ФотоМомент» в Казани"
+            loading="lazy"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <p class="pickup__note">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span>Адреса торговых центров реальные; размещение пунктов выдачи «ФотоМомент» и условия их работы — учебное допущение.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 10. ЧАСТЫЕ ВОПРОСЫ ============ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="faq__grid">
+        <div class="faq__intro" data-reveal>
+          <p class="eyebrow">Частые вопросы</p>
+          <h2 id="faq-title">Отвечаем на главное до заказа</h2>
+          <p class="faq__lead">Собрали вопросы, которые чаще всего задают перед печатью фотографий. Если не нашли ответ — напишите или позвоните нам.</p>
+          <div class="faq__contact">
+            <p class="faq__contact-title">Остались вопросы?</p>
+            <a href="mailto:hello@fotomoment.example"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>hello@fotomoment.example</a>
+            <a href="tel:+78430000000"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>+7&nbsp;(843)&nbsp;000-00-00</a>
+            <p class="faq__contact-note">Контакты учебные — демонстрация для проекта.</p>
+          </div>
+        </div>
+
+        <div class="faq__list" data-reveal>
+          <details class="faq-item" name="faq" open>
+            <summary class="faq-item__q">
+              <span>Сколько времени занимает печать?</span>
+              <span class="faq-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron"></use></svg></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>Стандартный заказ печатаем до 24&nbsp;часов — без наценки. Если фотографии нужны срочно, выберите срочную печать: подготовим заказ до 2&nbsp;часов в рабочее время, наценка составит 30%.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__q">
+              <span>Как работает скидка 10%?</span>
+              <span class="faq-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron"></use></svg></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>Скидка действует от 50&nbsp;фотографий включительно и распространяется на весь заказ. Количество считается по всем позициям: например, 30&nbsp;фото 10&nbsp;×&nbsp;15 и 20&nbsp;фото 13&nbsp;×&nbsp;18 — это 50&nbsp;фотографий, скидка 10% будет на весь заказ. При 49&nbsp;фотографиях скидки нет. Скидка сохраняется и при срочной печати.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__q">
+              <span>Можно ли совмещать форматы и бумагу в одном заказе?</span>
+              <span class="faq-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron"></use></svg></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>Да. Добавляйте в заказ несколько позиций с разными форматами и разной бумагой — например, часть снимков на глянце 10&nbsp;×&nbsp;15, а часть на матовой бумаге 20&nbsp;×&nbsp;30. Скидка при этом считается по общему количеству фотографий.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__q">
+              <span>В каких форматах присылать файлы?</span>
+              <span class="faq-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron"></use></svg></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>Подходят JPG, JPEG и PNG. Размер одного файла — до 20&nbsp;МБ, а всего в заказе может быть до 200&nbsp;фотографий. Ручное кадрирование не требуется.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__q">
+              <span>Как передать фотографии?</span>
+              <span class="faq-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron"></use></svg></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>Создайте папку на Яндекс Диске, загрузите в неё фотографии, нажмите «Поделиться» → «Скопировать ссылку» и вставьте полученную ссылку в форму заказа. Пошаговая инструкция есть в самой <a href="#order">форме заказа</a>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__q">
+              <span>Когда и как оплачивать заказ?</span>
+              <span class="faq-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron"></use></svg></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>Оплата производится только при получении: наличными или банковской картой. Онлайн-оплата на сайте не требуется, а самовывоз бесплатный.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__q">
+              <span>Где можно забрать готовые фотографии?</span>
+              <span class="faq-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron"></use></svg></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>В одном из трёх пунктов выдачи: ТРК «Кольцо» (ул. Петербургская, 1), ТРК «Тандем» (просп. Ибрагимова, 56) или ТРЦ «МЕГА» (просп. Победы, 141). Все пункты работают ежедневно с 10:00 до 22:00. Адреса и ссылки на маршрут — в разделе <a href="#pickup">«Пункты выдачи»</a>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-item__q">
+              <span>Можно ли рассчитать стоимость самостоятельно?</span>
+              <span class="faq-item__icon" aria-hidden="true"><svg class="icon"><use href="#i-chevron"></use></svg></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>Да, тарифы открыты на странице: цена за фотографию зависит от формата и бумаги, а скидка и наценка за срочность считаются от суммы заказа. Точный расчёт с учётом количества, срочности и скидки покажет <a href="#calc">калькулятор фотопечати</a> — он находится выше на этой странице.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 11. ПОДВАЛ ============ -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="logo logo--light" href="#top" aria-label="ФотоМомент — к началу страницы">
+          <span class="logo__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="40" height="40" focusable="false">
+              <rect width="40" height="40" rx="13" fill="currentColor"/>
+              <rect x="9" y="12" width="22" height="17" rx="4.5" fill="none" stroke="#FAF7F1" stroke-width="2"/>
+              <circle cx="16" cy="18.3" r="2.3" fill="#F2C6AE"/>
+              <path d="m11.5 26.6 5.6-5.4 4.2 3.7 2.9-2.4 4.3 4.1" fill="none" stroke="#FAF7F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="logo__text">
+            <span class="logo__name">Фото<span class="logo__accent">Момент</span></span>
+            <span class="logo__tagline">фотопечать · Казань</span>
+          </span>
+        </a>
+        <p class="footer__brand-text">Фотопечать в Казани: семейные кадры, путешествия и портреты на глянцевой и матовой бумаге. Учебный демонстрационный проект.</p>
+        <p class="footer__badge"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>Демонстрационный сайт — услуги не оказываются.</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Навигация в подвале">
+        <h2 class="footer__title">Разделы</h2>
+        <ul>
+          <li><a href="#advantages">Преимущества</a></li>
+          <li><a href="#formats">Форматы и цены</a></li>
+          <li><a href="#paper">Фотобумага</a></li>
+          <li><a href="#calc">Калькулятор</a></li>
+          <li><a href="#order">Форма заказа</a></li>
+          <li><a href="#how">Как заказать</a></li>
+          <li><a href="#pickup">Пункты выдачи</a></li>
+          <li><a href="#faq">Частые вопросы</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__title">Документы</h2>
+        <ul>
+          <li><a href="privacy.html">Политика конфиденциальности</a></li>
+          <li><a href="offer.html">Публичная оферта</a></li>
+        </ul>
+        <p class="footer__small">Обе страницы — учебные шаблоны. Перед реальным запуском документы нужно согласовать с юристом.</p>
+      </div>
+
+      <div class="footer__col">
+        <h2 class="footer__title">Контакты <span class="footer__title-note">учебные</span></h2>
+        <ul class="footer__contacts">
+          <li><a href="tel:+78430000000"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>+7&nbsp;(843)&nbsp;000-00-00</a></li>
+          <li><a href="mailto:hello@fotomoment.example"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>hello@fotomoment.example</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>Казань, самовывоз из трёх ТЦ</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span>Ежедневно, 10:00–22:00</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__disclaimer">
+      <p><strong>Учебный проект.</strong> Сайт «ФотоМомент» создан для демонстрации и не оказывает реальных услуг, не принимает заказы и платежи. Цены, сроки, контакты и условия смоделированы. Адреса торговых центров реальные; размещение пунктов выдачи «ФотоМомент» и условия их работы — учебное допущение.</p>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© <span data-year>2026</span> «ФотоМомент». Учебный проект.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" aria-label="Вернуться к началу страницы" data-to-top hidden>
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+</a>
+
+<script src="js/main.js" defer></script>
+<script src="js/calc.js" defer></script>
+<script src="js/order.js" defer></script>
+</body>
+</html>
